@@ -18,19 +18,22 @@ public class AccountService {
 
         Random random = new Random(); 
 
-        StringBuilder accountNumber = new StringBuilder(); 
+        StringBuilder accountNumber;
 
-        for (int i = 0; i < 16; i++) { 
+        do {
+            accountNumber = new StringBuilder();
 
-            accountNumber.append(random.nextInt(10)); 
+            for (int i = 0; i < 16; i++) {
 
-        } 
+                accountNumber.append(random.nextInt(10));
+            }
+        } while (accounts.containsKey(accountNumber.toString()));
 
-        Account account = new Account( 
+        Account account = new Account(
 
                 accountNumber.toString(), 
 
-                type, 
+                type,
 
                 holderName, 
 
